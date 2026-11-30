@@ -539,3 +539,36 @@ header{margin-bottom:-108px}
   .hero{padding-top:110px}
   .page-hero{padding-top:134px}
 }
+
+/* ===== Full-width flat navbar (user request) ===== */
+header{
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 2px 14px rgba(10,61,98,.10);
+}
+.nav-wrap{
+  background:none;border:none;box-shadow:none;border-radius:0;
+  max-width:1180px;margin:0 auto;padding:14px 20px;
+}
+@media(max-width:640px){
+  .nav-wrap{padding:10px 16px;border-radius:0}
+  nav.main-nav{top:100%;right:0;left:0;border-radius:0}
+}
+
+/* ===== Values cards (About page redesign) ===== */
+.value-card{
+  background:linear-gradient(180deg,#ffffff,#f7fbfe);
+  border:1px solid #e5edf4;border-radius:20px;
+  padding:36px 28px;position:relative;overflow:hidden;
+  transition:transform .35s,box-shadow .35s,border-color .35s;
+}
+.value-card::before{
+  content:"";position:absolute;top:0;right:0;left:0;height:4px;
+  background:linear-gradient(90deg,var(--accent),var(--primary));
+  opacity:0;transition:opacity .35s;
+}
+.value-card:hover{transform:translateY(-8px);border-color:var(--accent-light);box-shadow:0 22px 46px rgba(10,61,98,.14)}
+.value-card:hover::before{opacity:1}
+.value-card .service-icon{box-shadow:0 10px 24px rgba(0,180,216,.3)}
+.value-card h3{font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:10px}
+.value-card p{color:var(--muted);font-size:.98rem}
