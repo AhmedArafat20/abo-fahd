@@ -425,3 +425,117 @@ footer a:hover{color:var(--accent-light)}
 @media(min-width:641px) and (max-width:992px){
   .cta-band .hero-cta .btn{font-size:.95rem;padding:12px 22px}
 }
+
+/* ===== Modern floating navbar ===== */
+header{
+  background:transparent;box-shadow:none;backdrop-filter:none;
+  top:0;
+}
+.nav-wrap{
+  margin:12px auto;padding:10px 26px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:60px;border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 10px 34px rgba(10,61,98,.14);
+}
+nav.main-nav a{padding:8px 16px;border-radius:40px;transition:background .25s,color .25s}
+nav.main-nav a::after{display:none}
+nav.main-nav a:hover{background:rgba(0,180,216,.12);color:var(--primary)}
+nav.main-nav a.active{
+  background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff;
+  box-shadow:0 6px 16px rgba(0,180,216,.35);
+}
+
+/* ===== Modern service cards ===== */
+.services-grid{counter-reset:srv;gap:26px}
+.service-card{
+  counter-increment:srv;
+  border-radius:20px;border:1px solid #e5edf4;border-top:1px solid #e5edf4;
+  background:linear-gradient(180deg,#ffffff,#f7fbfe);
+  padding:36px 28px;overflow:hidden;
+}
+.service-card::before{
+  content:"";position:absolute;top:-50px;left:-50px;width:150px;height:150px;
+  border-radius:50%;background:radial-gradient(circle,rgba(0,180,216,.14),transparent 70%);
+  transition:transform .45s ease;
+}
+.service-card::after{
+  content:"0" counter(srv);
+  position:absolute;top:16px;left:20px;
+  font-size:2.6rem;font-weight:900;color:rgba(10,61,98,.07);line-height:1;
+  transition:color .3s;
+}
+.service-card:hover{border-color:var(--accent-light);box-shadow:0 24px 50px rgba(10,61,98,.16)}
+.service-card:hover::before{transform:scale(2.4)}
+.service-card:hover::after{color:rgba(0,180,216,.18)}
+.service-card .service-icon{
+  box-shadow:0 10px 24px rgba(0,180,216,.3);
+  position:relative;z-index:1;
+}
+.service-card h3,.service-card p{position:relative;z-index:1}
+
+/* ===== Floating navbar on mobile ===== */
+@media(max-width:640px){
+  .nav-wrap{margin:10px auto;padding:8px 16px;border-radius:18px}
+  nav.main-nav{top:calc(100% + 6px);right:10px;left:10px;border-radius:14px;padding:8px 14px 12px}
+  .logo{font-size:1.15rem}
+}
+
+/* ===== Image-based varied services layout ===== */
+.services-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;counter-reset:none}
+.service-card{
+  display:flex;align-items:flex-end;
+  padding:0;border:none;border-top:none;background:#0a3d62;
+  background-size:cover;background-position:center;
+  color:#fff;text-decoration:none;
+}
+.service-card::before,.service-card::after{display:none}
+.srv-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,44,71,.96) 25%,rgba(7,44,71,.5) 60%,rgba(7,44,71,.18));
+  transition:background .35s;
+}
+.service-card:hover .srv-overlay{
+  background:linear-gradient(to top,rgba(0,140,180,.72) 0%,rgba(7,44,71,.3) 70%);
+}
+.service-card{transition:transform .3s,box-shadow .3s}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(10,61,98,.3)}
+.srv-content{position:relative;z-index:1;padding:22px;width:100%}
+.srv-content h3{color:#fff;margin-bottom:4px}
+.srv-content p{color:#d7e9f4;font-size:.92rem;margin:0}
+.service-card .service-icon{width:50px;height:50px;border-radius:14px;margin-bottom:12px}
+.srv-big{grid-column:span 2}
+@media(min-width:993px){
+  .service-card:not(.srv-big) .srv-content p{
+    max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .4s ease;
+  }
+  .service-card:not(.srv-big):hover .srv-content p{max-height:130px;opacity:1}
+}
+@media(min-width:641px) and (max-width:992px){
+  .services-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:220px}
+  .srv-big{grid-column:span 2}
+}
+@media(max-width:640px){
+  .services-grid{grid-template-columns:1fr;grid-auto-rows:210px}
+  .srv-big{grid-column:span 1}
+}
+
+/* ===== Brand logo mark ===== */
+.logo-mark{height:44px;width:auto;display:block}
+.footer-mark{height:26px;width:auto;vertical-align:middle;margin-left:8px}
+@media(max-width:640px){
+  .logo-mark{height:36px}
+}
+
+/* ===== Hero blends under floating navbar ===== */
+header{margin-bottom:-108px}
+.hero{padding-top:196px}
+.page-hero{padding-top:176px}
+@media(max-width:992px){
+  .hero{padding-top:156px}
+}
+@media(max-width:640px){
+  header{margin-bottom:-80px}
+  .hero{padding-top:110px}
+  .page-hero{padding-top:134px}
+}
